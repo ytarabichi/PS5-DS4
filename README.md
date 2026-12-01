@@ -10,19 +10,6 @@ Use a **DualShock 4** (and Xbox One, Xbox 360 and Switch Pro controllers) on a j
 
 > **Based on [AnyController](https://github.com/BallerIsLeet/AnyController) by [BallerIsLeet](https://github.com/BallerIsLeet).** The virtual DualSense, USB transport, Switch Pro and Xbox 360 drivers, build system and release workflow come from that project. This fork adds DualShock 4 and Xbox One support and a few fixes; see [What this fork adds](#what-this-fork-adds).
 
-## See it working
-
-A DualShock 4 and an XB1 Classic controller, both seen by a PS5 game as DualSense controllers for local co-op:
-
-<p align="center">
-  <img src="docs/photos/player-select.jpg" width="100%" alt="PS5 game player select screen showing Player 1 and Player 2, both as DualSense controllers">
-</p>
-
-<p align="center">
-  <img src="docs/photos/ds4-lightbar.jpg" width="45%" alt="DualShock 4 plugged into a PS5 by USB, light bar set to cyan with the R1 + R2 + D-pad shortcut">
-  <img src="docs/photos/xb1-classic.jpg" width="45%" alt="Wired XB1 Classic controller plugged into a PS5, Xbox button lit">
-</p>
-
 ## Supported controllers
 
 | Controller | Connection | Status |
@@ -36,9 +23,19 @@ A DualShock 4 and an XB1 Classic controller, both seen by a PS5 game as DualSens
 | Xbox 360 / XInput controllers (`045e:028e`) | USB cable or 2.4GHz dongle | Working (from AnyController) |
 | GameSir T4 Pro | 2.4GHz dongle (X-input mode) | Working (from AnyController) |
 
+<p align="center">
+  <img src="docs/photos/xb1-classic.jpg" width="300" alt="Wired PowerA XB1 Classic controller plugged into a PS5, Xbox button lit after the GIP power-on command">
+  <br><sub>XB1 Classic controller on a PS5: the Xbox button lights up once the payload sends the power-on command.</sub>
+</p>
+
 Many third-party pads and dongles have an X-input mode that reports as an Xbox 360 controller, so they should work too.
 
 Up to 4 controllers can be connected at once. Each one becomes its own DualSense, so local co-op works alongside a real DualSense.
+
+<p align="center">
+  <img src="docs/photos/player-select.jpg" width="100%" alt="PS5 game player select screen showing Player 1 and Player 2, both as DualSense controllers">
+  <br><sub><b>Player 2 support confirmed:</b> a DualShock 4 and an XB1 Classic controller playing local co-op, both seen by a PS5 game as DualSense controllers.</sub>
+</p>
 
 Tested on PS5 firmware **13.60**.
 
@@ -82,15 +79,16 @@ Hold **R1 + R2** (R2 at least halfway), then use the D-pad:
 | Right / Left | Next / previous colour: blue, red, green, pink, purple, orange, cyan, white, off |
 | Up / Down | Brighter / dimmer (4 levels) |
 
+<p align="center">
+  <img src="docs/photos/ds4-lightbar.jpg" width="300" alt="DualShock 4 plugged into a PS5 by USB, light bar set to cyan with the R1 + R2 + D-pad shortcut">
+  <br><sub>Light bar set to cyan with R1 + R2 + D-pad.</sub>
+</p>
+
 Each controller starts in its PlayStation player colour (blue, red, green, pink) and keeps its colour through a brief USB drop. The buttons still reach the game, so avoid the combo mid-game if it matters. The colour resets when the payload restarts.
 
 ## Button mapping
 
 Buttons are mapped **by position**, so the bottom face button is always Cross:
-
-<p align="center">
-  <img src="docs/button-mapping.svg" width="100%" alt="Switch Pro B, A, Y, X and Xbox A, B, X, Y map by position to Cross, Circle, Square and Triangle">
-</p>
 
 | PS5 | DualShock 4 | Switch Pro | Xbox 360 / Xbox One |
 |---|---|---|---|
