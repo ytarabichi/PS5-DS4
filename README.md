@@ -6,7 +6,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/ytarabichi/PS5-DS4" alt="License: GPL-3.0"></a>
 </p>
 
-Use a **DualShock 4** (and Xbox One, Xbox 360 and Switch Pro controllers) on a jailbroken PS5. PS5-DS4 is an ELF payload that reads a USB controller and registers it with the PS5 as a **virtual DualSense**, so the whole system sees a normal DualSense: the home screen, the user picker, the PS button menu and PS5 games, with no game patching.
+Use a **DualShock 4** (and Xb1, Xb360 and Swtch Pro controllers) on PS5 via USB. PS5-DS4 is an ELF payload that reads a USB controller and registers it with the PS5 as a **virtual DualSense**, with no game patching.
 
 > **Based on [AnyController](https://github.com/BallerIsLeet/AnyController) by [BallerIsLeet](https://github.com/BallerIsLeet).** The virtual DualSense, USB transport, Switch Pro and Xbox 360 drivers, build system and release workflow come from that project. This fork adds DualShock 4 and Xbox One support and a few fixes; see [What this fork adds](#what-this-fork-adds).
 
@@ -22,13 +22,6 @@ Use a **DualShock 4** (and Xbox One, Xbox 360 and Switch Pro controllers) on a j
 | Nintendo Switch Pro Controller (`057e:2009`) | USB cable | Working (from AnyController) |
 | Xbox 360 / XInput controllers (`045e:028e`) | USB cable or 2.4GHz dongle | Working (from AnyController) |
 | GameSir T4 Pro | 2.4GHz dongle (X-input mode) | Working (from AnyController) |
-
-<p align="center">
-  <img src="docs/photos/xb1-classic.jpg" width="300" alt="Wired PowerA XB1 Classic controller plugged into a PS5, Xbox button lit after the GIP power-on command">
-  <br><sub>XB1 Classic controller on a PS5: the Xbox button lights up once the payload sends the power-on command.</sub>
-</p>
-
-Many third-party pads and dongles have an X-input mode that reports as an Xbox 360 controller, so they should work too.
 
 Up to 4 controllers can be connected at once. Each one becomes its own DualSense, so local co-op works alongside a real DualSense.
 
@@ -85,6 +78,13 @@ Hold **R1 + R2** (R2 at least halfway), then use the D-pad:
 </p>
 
 Each controller starts in its PlayStation player colour (blue, red, green, pink) and keeps its colour through a brief USB drop. The buttons still reach the game, so avoid the combo mid-game if it matters. The colour resets when the payload restarts.
+
+<p align="center">
+  <img src="docs/photos/xb1-classic.jpg" width="300" alt="Wired PowerA XB1 Classic controller plugged into a PS5, Xbox button lit after the GIP power-on command">
+  <br><sub>XB1 Classic controller on a PS5: the Xbox button lights up once the payload sends the power-on command.</sub>
+</p>
+
+Many third-party pads and dongles have an X-input mode that reports as an Xbox 360 controller, so they should work too.
 
 ## Button mapping
 
