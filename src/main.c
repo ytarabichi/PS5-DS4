@@ -249,7 +249,7 @@ static void attach_new_controllers(void)
             next_attach_us = get_time_us() + RETRY_BACKOFF_US;
             if (!vpad_failure_notified) {
                 vpad_failure_notified = true;
-                notify("AnyController: could not create virtual DualSense");
+                notify(PRODUCT_NAME ": could not create virtual DualSense");
             }
             return;
         }
@@ -349,7 +349,7 @@ int main(void)
     signal(SIGINT,  signal_handler);
     signal(SIGTERM, signal_handler);
 
-    klog_printf("[AnyController] === Starting v%d.%d.%d (pid %d) ===\n",
+    klog_printf("[AnyController] === Starting " PRODUCT_NAME " v%d.%d.%d (pid %d) ===\n",
                 ANYCONTROLLER_VERSION_MAJOR, ANYCONTROLLER_VERSION_MINOR,
                 ANYCONTROLLER_VERSION_PATCH, getpid());
 
@@ -358,7 +358,7 @@ int main(void)
 
     if (vpad_init() != 0) {
         klog_printf("[AnyController] /dev/hid open failed errno=%d\n", errno);
-        notify("AnyController: /dev/hid failed!");
+        notify(PRODUCT_NAME ": /dev/hid failed!");
         return 1;
     }
 
@@ -367,7 +367,7 @@ int main(void)
     for (int i = 0; i < MAX_CONTROLLERS; i++)
         controllers[i].fd = -1;
 
-    notify("AnyController v%d.%d.%d running - plug in a controller",
+    notify(PRODUCT_NAME " v%d.%d.%d running - plug in a controller",
            ANYCONTROLLER_VERSION_MAJOR, ANYCONTROLLER_VERSION_MINOR,
            ANYCONTROLLER_VERSION_PATCH);
 
@@ -394,6 +394,6 @@ int main(void)
             drop_slot(i, "shutdown");
     vpad_shutdown();
     usb_shutdown();
-    notify("AnyController stopped");
+    notify(PRODUCT_NAME " stopped");
     return 0;
 }

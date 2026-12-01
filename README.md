@@ -1,22 +1,40 @@
+# PS5-DS4
+
 <p align="center">
-  <img src="docs/banner.svg" width="100%" alt="AnyController: Switch Pro and Xbox controllers on PS5, recognized as a real DualSense">
+  <a href="https://github.com/ytarabichi/PS5-DS4/releases/latest"><img src="https://img.shields.io/github/v/release/ytarabichi/PS5-DS4" alt="Latest release"></a>
+  <a href="https://github.com/ytarabichi/PS5-DS4/actions/workflows/build.yml"><img src="https://github.com/ytarabichi/PS5-DS4/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ytarabichi/PS5-DS4" alt="License: GPL-3.0"></a>
+</p>
+
+Use a **DualShock 4** (and Xbox One, Xbox 360 and Switch Pro controllers) on a jailbroken PS5. PS5-DS4 is an ELF payload that reads a USB controller and registers it with the PS5 as a **virtual DualSense**, so the whole system sees a normal DualSense: the home screen, the user picker, the PS button menu and PS5 games, with no game patching.
+
+> **Based on [AnyController](https://github.com/BallerIsLeet/AnyController) by [BallerIsLeet](https://github.com/BallerIsLeet).** The virtual DualSense, USB transport, Switch Pro and Xbox 360 drivers, build system and release workflow come from that project. This fork adds DualShock 4 and Xbox One support and a few fixes; see [What this fork adds](#what-this-fork-adds).
+
+## See it working
+
+A DualShock 4 and an XB1 Classic controller, both seen by a PS5 game as DualSense controllers for local co-op:
+
+<p align="center">
+  <img src="docs/photos/player-select.jpg" width="100%" alt="PS5 game player select screen showing Player 1 and Player 2, both as DualSense controllers">
 </p>
 
 <p align="center">
-  <a href="https://github.com/BallerIsLeet/AnyController/releases/latest"><img src="https://img.shields.io/github/v/release/BallerIsLeet/AnyController" alt="Latest release"></a>
-  <a href="https://github.com/BallerIsLeet/AnyController/actions/workflows/build.yml"><img src="https://github.com/BallerIsLeet/AnyController/actions/workflows/build.yml/badge.svg" alt="Build"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/BallerIsLeet/AnyController" alt="License: GPL-3.0"></a>
+  <img src="docs/photos/ds4-lightbar.jpg" width="45%" alt="DualShock 4 plugged into a PS5 by USB, light bar set to cyan with the R1 + R2 + D-pad shortcut">
+  <img src="docs/photos/xb1-classic.jpg" width="45%" alt="Wired XB1 Classic controller plugged into a PS5, Xbox button lit">
 </p>
-
-Use non-PlayStation controllers on a jailbroken PS5. AnyController is an ELF payload that reads a USB controller and registers it with the PS5 as a **virtual DualSense**, so the whole system sees a normal DualSense. That includes the home screen, the user picker, the PS button menu and every game, with no game patching.
 
 ## Supported controllers
 
 | Controller | Connection | Status |
 |---|---|---|
-| Nintendo Switch Pro Controller (`057e:2009`) | USB cable | Working |
-| Xbox 360 / XInput controllers (`045e:028e`) | USB cable or 2.4GHz dongle | Working |
-| GameSir T4 Pro | 2.4GHz dongle (X-input mode) | Working |
+| Sony DualShock 4 (`054c:05c4`) | USB cable | Working |
+| Sony DualShock 4 v2 (`054c:09cc`) | USB cable | Should work (same report format) |
+| PowerA / ThrustMaster XB1 Classic Controller (`24c6:581a`) | USB cable | Working |
+| Microsoft Xbox One / One S / Series controllers (`045e:02d1`, `02dd`, `02ea`, `0b12`) | USB cable | Untested |
+| HORIPAD 4 / HORIPAD FPS Plus (`0f0d:008f`, `0f0d:0066`) | USB cable | Untested |
+| Nintendo Switch Pro Controller (`057e:2009`) | USB cable | Working (from AnyController) |
+| Xbox 360 / XInput controllers (`045e:028e`) | USB cable or 2.4GHz dongle | Working (from AnyController) |
+| GameSir T4 Pro | 2.4GHz dongle (X-input mode) | Working (from AnyController) |
 
 Many third-party pads and dongles have an X-input mode that reports as an Xbox 360 controller, so they should work too.
 
@@ -31,18 +49,40 @@ Tested on PS5 firmware **13.60**.
 
 ## Download
 
-Get `anycontroller.elf` from the **[latest release](https://github.com/BallerIsLeet/AnyController/releases/latest)**. No toolchain is needed. Each release also has a `SHA256SUMS` file to verify the download, and an `anycontroller.elf.json` for Payload Manager.
+Get `ps5-ds4.elf` from the **[latest release](https://github.com/ytarabichi/PS5-DS4/releases/latest)**. No toolchain is needed. Each release also has a `SHA256SUMS` file to verify the download, and a `ps5-ds4.elf.json` for Payload Manager.
 
 ## Usage
 
 1. Send the payload to the console with any payload sender, or with the script in this repo:
    ```bash
-   python3 send_payload.py <PS5_IP> anycontroller.elf
+   python3 send_payload.py <PS5_IP> ps5-ds4.elf
    ```
-   With Payload Manager, copy `anycontroller.elf` and `anycontroller.elf.json` into `/data/pldmgr/payloads/anycontroller/` and launch it from there.
-2. A notification says AnyController is running. Plug in the controller. You'll get a "connected as DualSense" notification and the user picker, the same as with a real DualSense.
+   With Payload Manager, copy `ps5-ds4.elf` and `ps5-ds4.elf.json` into `/data/pldmgr/payloads/ps5-ds4/` and launch it from there.
+2. A notification says "PS5-DS4 v1.0.0 running". Plug in the controller. You'll get a "connected as DualSense" notification and the user picker, the same as with a real DualSense.
 
 Sending the payload again replaces the copy that's already running.
+
+## DualShock 4: PS button opens "select user"
+
+If pressing **PS** on a DS4 takes you to the home screen and then a "select user" prompt, the PS5 is connecting to the DS4 over **Bluetooth** at the same time as the payload reads it over USB. A DS4 that has been paired with the console wakes its Bluetooth radio when PS is pressed.
+
+To avoid the conflict, use either of these PS5 settings:
+
+- **Settings → Accessories → General → Bluetooth Accessories:** delete the DS4 from the list.
+- **Settings → Accessories → Controllers → Communication Method:** set it to **Use USB Cable**.
+
+Then send the payload, and plug the DS4 in after the "running" notification.
+
+## DualShock 4 light bar
+
+Hold **R1 + R2** (R2 at least halfway), then use the D-pad:
+
+| D-pad | Light bar |
+|---|---|
+| Right / Left | Next / previous colour: blue, red, green, pink, purple, orange, cyan, white, off |
+| Up / Down | Brighter / dimmer (4 levels) |
+
+Each controller starts in its PlayStation player colour (blue, red, green, pink) and keeps its colour through a brief USB drop. The buttons still reach the game, so avoid the combo mid-game if it matters. The colour resets when the payload restarts.
 
 ## Button mapping
 
@@ -52,19 +92,28 @@ Buttons are mapped **by position**, so the bottom face button is always Cross:
   <img src="docs/button-mapping.svg" width="100%" alt="Switch Pro B, A, Y, X and Xbox A, B, X, Y map by position to Cross, Circle, Square and Triangle">
 </p>
 
-| PS5 | Switch Pro | Xbox / XInput |
-|---|---|---|
-| Cross ✕ | B | A |
-| Circle ○ | A | B |
-| Square □ | Y | X |
-| Triangle △ | X | Y |
-| L1 / R1 | L / R | LB / RB |
-| L2 / R2 | ZL / ZR (digital) | LT / RT (analog) |
-| L3 / R3 | Stick clicks | Stick clicks |
-| Options | + | Start |
-| Create | − | Back |
-| Touchpad click | Capture | — |
-| PS button | Home | Guide |
+| PS5 | DualShock 4 | Switch Pro | Xbox 360 / Xbox One |
+|---|---|---|---|
+| Cross ✕ | Cross | B | A |
+| Circle ○ | Circle | A | B |
+| Square □ | Square | Y | X |
+| Triangle △ | Triangle | X | Y |
+| L1 / R1 | L1 / R1 | L / R | LB / RB |
+| L2 / R2 | L2 / R2 (analog) | ZL / ZR (digital) | LT / RT (analog) |
+| L3 / R3 | L3 / R3 | Stick clicks | Stick clicks |
+| Options | Options | + | Start / Menu |
+| Create | Share | − | Back / View |
+| Touchpad click | Touchpad click | Capture | — |
+| PS button | PS | Home | Guide |
+
+## What this fork adds
+
+- **DualShock 4 driver** ([`src/controllers/ds4.c`](src/controllers/ds4.c)): maps the DS4's 64-byte USB input report (sticks, analog triggers, hat-switch D-pad, Share, PS, touchpad click) to the virtual DualSense, and drives the light bar through the DS4 output report.
+- **Xbox One (GIP) driver** ([`src/controllers/xboxone.c`](src/controllers/xboxone.c)): Xbox One pads stay dark and silent until the host sends a GIP "power on" command. The driver powers the pad on, lights the Xbox button, acknowledges packets that request it (the Guide button is resent until acknowledged), and maps GIP input packets.
+- **Create button bit found:** the upstream bit (`0x00200000`) acted as the DualSense mic-mute button on hardware. Create is `0x00000001`, verified with a DS4.
+- **Light bar shortcut:** R1 + R2 + D-pad, kept per controller slot.
+- **PS button conflict traced to Bluetooth:** with a DS4 plugged in, PS sent the console to the home screen and a "select user" prompt. The kernel log showed our virtual pad receiving PS correctly, then the system adding a *second* DUALSHOCK4 device at the same moment while the DS4's USB reports paused. Detaching every USB interface driver made no difference, which pointed away from USB: a DS4 that is paired with the console wakes its Bluetooth radio when PS is pressed. Removing the pairing, or setting the PS5 to use the USB cable, fixes it.
+- **D-pad bug fixed during development:** the DS4 hat switch reports 0 for up and 8 for released; treating 0 as "released" lost up, and treating 8 as a direction left down stuck on.
 
 ## Building
 
@@ -85,8 +134,8 @@ On Windows, `build_ps5.sh` runs the same build from WSL.
 Every push to `main` is built by the [Build workflow](.github/workflows/build.yml), and the ELF is attached to the run as an artifact. To publish a release, bump the version in [`include/anycontroller.h`](include/anycontroller.h), commit, then push a matching tag:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 The [Release workflow](.github/workflows/release.yml) builds the payload and publishes a GitHub release with the ELF, checksums and Payload Manager metadata. It refuses to publish if the tag doesn't match the version in the header.
@@ -98,9 +147,11 @@ The [Release workflow](.github/workflows/release.yml) builds the payload and pub
 </p>
 
 - **Virtual DualSense:** `/dev/hid` accepts three ioctls (add device, insert input, delete device) that libScePad uses for virtual pads, and it doesn't check who is calling. A payload can register a pad the kernel treats as a real DualSense. Interface discovered by [FGG-XSense](https://github.com/FGGstore/FGG-XSense). See [`src/vpad.c`](src/vpad.c).
-- **USB access:** the PS5 has no `uhid` device. Controllers appear only as FreeBSD `ugen` nodes (`/dev/usb/B.A.E`). AnyController identifies devices by their USB descriptor, detaches Sony's HID driver, claims the interface and reads reports from the interrupt endpoints. See [`src/transport/usb.c`](src/transport/usb.c).
+- **USB access:** the PS5 has no `uhid` device. Controllers appear only as FreeBSD `ugen` nodes (`/dev/usb/B.A.E`). The payload identifies devices by their USB descriptor, detaches Sony's HID driver, claims the interface and reads reports from the interrupt endpoints. See [`src/transport/usb.c`](src/transport/usb.c).
 - **Switch Pro Controller:** over USB it drops off the bus every second or so until the host sends the USB handshake and the "no timeout" command. The driver sends the same sequence as Linux's `hid-nintendo`, then enables full 0x30 reports and the motion sensor. See [`src/controllers/switch_pro.c`](src/controllers/switch_pro.c).
 - **Xbox 360 / XInput:** standard 20-byte input reports. The driver sends the player-LED command on connect, which also makes multi-mode dongles stay in X-input mode instead of cycling. See [`src/controllers/xbox360.c`](src/controllers/xbox360.c).
+- **DualShock 4:** no handshake is needed; the pad streams input reports as soon as its endpoint is open. See [`src/controllers/ds4.c`](src/controllers/ds4.c).
+- **Xbox One:** GIP protocol, powered on by the host. See [`src/controllers/xboxone.c`](src/controllers/xboxone.c).
 - **Brief drops:** if a controller drops off USB, its virtual DualSense is kept for 3 seconds. A quick reconnect then resumes on the same pad, without a disconnect or user re-pick.
 
 ### Adding a controller
@@ -109,7 +160,7 @@ Each controller type is a `ControllerDriver` (see [`include/controller.h`](inclu
 
 ## Debugging
 
-AnyController logs to the kernel log. With a klog server running on the console (port 3232), you'll see attach and detach events, per-5-second report counts and any errors:
+The payload logs to the kernel log, with lines prefixed `[AnyController]`. With a klog server running on the console (port 3232), you'll see attach and detach events, per-5-second report counts and any errors:
 
 ```
 [AnyController] usb 2.2: opened Switch Pro Controller (057e:2009)
@@ -120,17 +171,18 @@ AnyController logs to the kernel log. With a klog server running on the console 
 ## Not yet supported
 
 - Bluetooth controllers
-- Rumble from games, and the light bar
+- Rumble from games, and light bar control from games
 - Motion controls (gyro)
-- Other controller families (Xbox One/Series, DualShock 4, generic HID gamepads)
-- The Create button bit is unverified
+- DS4 touchpad movement (only the click is passed through)
+- Generic HID gamepads
 
 ## Credits
 
+- [AnyController](https://github.com/BallerIsLeet/AnyController) by [BallerIsLeet](https://github.com/BallerIsLeet): the project this fork is built on
 - [FGG-XSense](https://github.com/FGGstore/FGG-XSense): discovery of the `/dev/hid` virtual pad interface
 - [ps5-payload-dev](https://github.com/ps5-payload-dev): the payload SDK, ELF loader and klog server
 - [dekuNukem/Nintendo_Switch_Reverse_Engineering](https://github.com/dekuNukem/Nintendo_Switch_Reverse_Engineering): Switch controller protocol
-- Linux `hid-nintendo` and `xpad` drivers: reference handshake sequences
+- Linux `hid-nintendo`, `xpad` and `hid-playstation` drivers: reference handshake sequences, the Xbox One GIP protocol and the DS4 report layout
 - [MissionControl](https://github.com/ndeadly/MissionControl) and [PoorDS4](https://github.com/ItsBlurf/PoorDS4): inspiration
 
 ## License

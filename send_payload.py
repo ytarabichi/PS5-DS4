@@ -39,12 +39,12 @@ def send_payload(ip, payload_path, port=DEFAULT_PORT):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(f"Usage: {sys.argv[0]} <PS5_IP> [payload.elf] [port]")
-        print(f"  Default payload: anycontroller.elf")
+        print(f"  Default payload: ps5-ds4.elf")
         print(f"  Default port: {DEFAULT_PORT}")
         sys.exit(1)
 
     ip = sys.argv[1]
-    payload = sys.argv[2] if len(sys.argv) > 2 else "anycontroller.elf"
+    payload = sys.argv[2] if len(sys.argv) > 2 else "ps5-ds4.elf"
     port = int(sys.argv[3]) if len(sys.argv) > 3 else DEFAULT_PORT
 
     success = send_payload(ip, payload, port)

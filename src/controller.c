@@ -3,12 +3,12 @@
  */
 
 #include "../include/controller.h"
+#include "../include/controllers/ds4.h"
 #include "../include/controllers/switch_pro.h"
 #include "../include/controllers/xbox360.h"
+#include "../include/controllers/xboxone.h"
 
 #include <stddef.h>
-
-/* --- Driver Registry --- */
 
 #define MAX_DRIVERS 16
 
@@ -43,6 +43,8 @@ const ControllerDriver *controller_driver_find_by_type(ControllerType type)
 void controller_drivers_init(void)
 {
     driver_count = 0;
+    ds4_register_drivers();
     controller_driver_register(switch_pro_get_driver());
     controller_driver_register(xbox360_get_driver());
+    xboxone_register_drivers();
 }
