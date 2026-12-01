@@ -8,6 +8,8 @@
 
 Use a **DualShock 4** (and Xb1, Xb360 and Swtch Pro controllers) on PS5 via USB. PS5-DS4 is an ELF payload that reads a USB controller and registers it with the PS5 as a **virtual DualSense**, with no game patching.
 
+TLDR; DS4 support on ps5 via USB only. send elf file > load it on ps5 > connect controller via USB. for DS4 hold R1 + R2 then dpad left/right to change light bar color and up/down to increase/decrease brightness. enjoy <3
+
 > **Based on [AnyController](https://github.com/BallerIsLeet/AnyController) by [BallerIsLeet](https://github.com/BallerIsLeet).** The virtual DualSense, USB transport, Switch Pro and Xbox 360 drivers, build system and release workflow come from that project. This fork adds DualShock 4 and Xbox One support and a few fixes; see [What this fork adds](#what-this-fork-adds).
 
 ## Supported controllers
@@ -127,22 +129,7 @@ make send PS5_HOST=<PS5_IP>
 
 On Windows, `build_ps5.sh` runs the same build from WSL.
 
-### Releasing
-
-Every push to `main` is built by the [Build workflow](.github/workflows/build.yml), and the ELF is attached to the run as an artifact. To publish a release, bump the version in [`include/anycontroller.h`](include/anycontroller.h), commit, then push a matching tag:
-
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-The [Release workflow](.github/workflows/release.yml) builds the payload and publishes a GitHub release with the ELF, checksums and Payload Manager metadata. It refuses to publish if the tag doesn't match the version in the header.
-
 ## How it works
-
-<p align="center">
-  <img src="docs/how-it-works.svg" width="100%" alt="Controller, then USB access through ugen, then a driver, then the /dev/hid virtual pad, then the PS5 sees a DualSense">
-</p>
 
 - **Virtual DualSense:** `/dev/hid` accepts three ioctls (add device, insert input, delete device) that libScePad uses for virtual pads, and it doesn't check who is calling. A payload can register a pad the kernel treats as a real DualSense. Interface discovered by [FGG-XSense](https://github.com/FGGstore/FGG-XSense). See [`src/vpad.c`](src/vpad.c).
 - **USB access:** the PS5 has no `uhid` device. Controllers appear only as FreeBSD `ugen` nodes (`/dev/usb/B.A.E`). The payload identifies devices by their USB descriptor, detaches Sony's HID driver, claims the interface and reads reports from the interrupt endpoints. See [`src/transport/usb.c`](src/transport/usb.c).
