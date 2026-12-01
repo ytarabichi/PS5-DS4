@@ -1,7 +1,7 @@
 name: Release
 
 # Push a version tag (e.g. v0.1.0) and the payload is built and published as
-# a GitHub release, so users can download anycontroller.elf without a toolchain.
+# a GitHub release, so users can download ps5-ds4.elf without a toolchain.
 on:
   push:
     tags:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to build and publish (e.g. v0.1.0)'
+        description: 'Existing tag to build and publish (e.g. v1.0.0)'
         required: true
 
 permissions:
@@ -57,49 +57,49 @@ jobs:
         run: |
           export PS5_PAYLOAD_SDK=/opt/ps5-payload-sdk
           make
-          file anycontroller.elf
+          file ps5-ds4.elf
 
       # Payload Manager metadata: copy the .elf and .elf.json together into
-      # /data/pldmgr/payloads/anycontroller/.
+      # /data/pldmgr/payloads/ps5-ds4/.
       - name: Checksums and metadata
         run: |
-          sha=$(sha256sum anycontroller.elf | cut -d' ' -f1)
-          sha256sum anycontroller.elf > SHA256SUMS
-          cat > anycontroller.elf.json <<META
+          sha=$(sha256sum ps5-ds4.elf | cut -d' ' -f1)
+          sha256sum ps5-ds4.elf > SHA256SUMS
+          cat > ps5-ds4.elf.json <<META
           {
-            "name": "AnyController",
-            "filename": "anycontroller.elf",
-            "description": "Use Switch Pro and Xbox/XInput controllers as a virtual DualSense",
+            "name": "PS5-DS4",
+            "filename": "ps5-ds4.elf",
+            "description": "Use DualShock 4, Xbox One, Xbox 360 and Switch Pro controllers as a virtual DualSense",
             "version": "${TAG}",
             "checksum": "${sha}",
             "category": "Utilities",
             "source": "https://github.com/${GITHUB_REPOSITORY}"
           }
           META
-          cat SHA256SUMS anycontroller.elf.json
+          cat SHA256SUMS ps5-ds4.elf.json
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TAG }}
-          name: AnyController ${{ env.TAG }}
+          name: PS5-DS4 ${{ env.TAG }}
           generate_release_notes: true
           files: |
-            anycontroller.elf
-            anycontroller.elf.json
+            ps5-ds4.elf
+            ps5-ds4.elf.json
             SHA256SUMS
           body: |
             ## Install
 
-            **Direct:** send `anycontroller.elf` to your ELF loader on port 9021, e.g.
-            `python3 send_payload.py <PS5_IP> anycontroller.elf`
+            **Direct:** send `ps5-ds4.elf` to your ELF loader on port 9021, e.g.
+            `python3 send_payload.py <PS5_IP> ps5-ds4.elf`
 
-            **Payload Manager:** copy `anycontroller.elf` and `anycontroller.elf.json`
-            into `/data/pldmgr/payloads/anycontroller/` over FTP, then launch it.
+            **Payload Manager:** copy `ps5-ds4.elf` and `ps5-ds4.elf.json`
+            into `/data/pldmgr/payloads/ps5-ds4/` over FTP, then launch it.
 
             ## Use
 
-            Plug in a Switch Pro Controller (USB) or an Xbox 360 / XInput controller
-            (USB or 2.4GHz dongle). It appears as a DualSense, user picker and PS button
-            included. See the README for the button mapping.
+            Plug in a DualShock 4, an Xbox One or Xbox 360 controller, or a Switch Pro
+            Controller over USB. It appears as a DualSense, user picker and PS button
+            included. See the README for the button mapping and the DS4 settings.
 
             Verify your download against `SHA256SUMS`.

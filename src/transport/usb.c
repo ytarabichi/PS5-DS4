@@ -80,9 +80,17 @@ static int try_open(const char *name, Controller *ctrl)
         return -1;
     }
 
+    /* Detach Sony's driver from every interface, not just 0. A DS4 has audio
+     * on interfaces 0-2 and its gamepad on 3; while the system driver still
+     * owns interface 3, the PS5 sees the real DS4 too and treats its PS
+     * button as "a controller wants to sign in". Interfaces without a
+     * driver just fail the ioctl, which is fine. */
+    for (int i = 0; i < 8; i++) {
+        int det = i;
+        if (ioctl(cfd, USB_IFACE_DRIVER_DETACH, &det) == 0)
+            klog_printf("[AnyController] usb %s: detached system driver from iface %d\n", name, i);
+    }
     int iface = 0;
-    ioctl(cfd, USB_IFACE_DRIVER_DETACH, &iface);
-    iface = 0;
     if (ioctl(cfd, USB_CLAIM_INTERFACE, &iface) != 0)
         klog_printf("[AnyController] usb %s: claim interface errno=%d\n", name, errno);
 

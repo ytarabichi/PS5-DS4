@@ -1,4 +1,4 @@
-# AnyController — PS5 ELF payload
+# PS5-DS4 — PS5 ELF payload (fork of AnyController)
 # Needs the PS5 payload SDK: https://github.com/ps5-payload-dev/sdk (v0.45+)
 #
 #   export PS5_PAYLOAD_SDK=/path/to/installed/sdk
@@ -14,14 +14,16 @@ endif
 PS5_HOST ?= ps5
 PS5_PORT ?= 9021
 
-TARGET  = anycontroller.elf
+TARGET  = ps5-ds4.elf
 
 SRCS = \
     src/main.c \
     src/controller.c \
     src/vpad.c \
+    src/controllers/ds4.c \
     src/controllers/switch_pro.c \
     src/controllers/xbox360.c \
+    src/controllers/xboxone.c \
     src/transport/usb.c
 
 OBJS = $(SRCS:.c=.o)

@@ -22,6 +22,9 @@
 #define SCE_PAD_BUTTON_SQUARE        0x00008000
 #define SCE_PAD_BUTTON_PS            0x00010000  /* verified: opens control center */
 #define SCE_PAD_BUTTON_TOUCH_PAD     0x00100000
-#define SCE_PAD_BUTTON_CREATE        0x00200000  /* unverified */
+/* Verified on hardware with a DS4: 0x00000001 is Create; 0x00200000 is the
+ * DualSense mic-mute button. */
+#define SCE_PAD_BUTTON_MUTE          0x00200000
+#define SCE_PAD_BUTTON_CREATE        0x00000001
 
 #endif /* SCE_PAD_H */

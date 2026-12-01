@@ -9,8 +9,11 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#define ANYCONTROLLER_VERSION_MAJOR 0
-#define ANYCONTROLLER_VERSION_MINOR 1
+/* Name shown in PS5 notifications */
+#define PRODUCT_NAME "PS5-DS4"
+
+#define ANYCONTROLLER_VERSION_MAJOR 1
+#define ANYCONTROLLER_VERSION_MINOR 0
 #define ANYCONTROLLER_VERSION_PATCH 0
 
 #define POLL_INTERVAL_US  8333  /* ~120Hz */
